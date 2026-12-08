@@ -11,3 +11,4 @@ tsconfig.json
 .cursor-plugin/
 smithery.yaml
 .smithery/
+gemini-extension.json
