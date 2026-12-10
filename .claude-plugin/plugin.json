@@ -1,0 +1,49 @@
+{
+  "name": "mamba-gtm-hiring",
+  "displayName": "GTM Hiring Signal Scraper",
+  "version": "1.4.1",
+  "description": "MCP server for GTM Hiring Signal Scraper. Detects GTM hiring activity from company career pages via Apify. Clay-ready output.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/gtm-hiring-signal-scraper",
+  "repository": "https://github.com/mambalabsdev/mcp-gtm-hiring-signal-scraper",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "gtm",
+    "hiring",
+    "signal",
+    "scraper",
+    "apify",
+    "clay",
+    "lead-generation"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/gtm-hiring-signal-scraper",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-gtm-hiring-signal-scraper/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-gtm-hiring": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-gtm-hiring-signal-scraper@1.4.1"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}

@@ -12,3 +12,4 @@ tsconfig.json
 smithery.yaml
 .smithery/
 gemini-extension.json
+.claude-plugin/
