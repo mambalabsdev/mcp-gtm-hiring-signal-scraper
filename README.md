@@ -6,6 +6,8 @@
 
 An MCP server that detects go-to-market hiring activity from company career pages. It wraps the Mamba Labs GTM Hiring Signal Scraper on Apify and returns Clay-ready flat JSON to any MCP client.
 
+![GTM Hiring Signal Scraper output sample](docs/screenshots/gtm-hiring-signal-scraper.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
