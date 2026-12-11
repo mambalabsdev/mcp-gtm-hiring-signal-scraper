@@ -202,7 +202,7 @@ server.registerTool(
   {
     title: "Scan GTM Hiring Signals",
     description:
-      "Scan company career pages to detect GTM hiring activity: open sales, marketing, and revenue operations roles, a role count, and a high, medium, or low signal strength. Reads the Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Personio job boards; a company on any other board returns a null ats_platform and a zero count, not an error. Use it to qualify an account before outreach, or on a schedule in velocity mode to see whether a company is ramping its GTM team. Use mode batch with domains for a list in one call. Output is Clay-ready flat JSON, one row per company. Requires an APIFY_TOKEN and consumes Apify credits per call.",
+      "Read a company's GTM hiring as one row: open sales, marketing, and revenue operations roles, a role count, a high, medium, or low signal strength, and the role mix (gtm_leader_roles, gtm_manager_roles, gtm_ic_roles, gtm_function_mix_json, gtm_primary_function). Reads the Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Personio job boards; a company on any other board returns a null ats_platform, null counts, and degraded true, not an error. Use it to qualify an account before outreach, or on a schedule in velocity mode to see whether a company is ramping its GTM team. Use mode batch with domains for a list in one call. Output is Clay-ready flat JSON, one row per company. Requires an APIFY_TOKEN and consumes Apify credits per call.",
     annotations: {
       title: "Scan GTM Hiring Signals",
       readOnlyHint: false,
@@ -221,7 +221,7 @@ server.registerTool(
       .array(z.string())
       .optional()
       .describe(
-        "Optional list of GTM role keywords to filter on. Defaults to the built-in GTM keyword list if omitted.",
+        "Optional list of GTM role keywords. Accepted but not applied in the current actor build: every GTM role is classified. Read gtm_function_mix_json for one function.",
       ),
     ats_slug: z
       .string()
@@ -259,6 +259,12 @@ server.registerTool(
       .optional()
       .describe(
         "ISO date of the previous run for this domain, e.g. 2026-07-15. Used in velocity mode to report days between runs.",
+      ),
+    previous_gtm_roles_detected: z
+      .string()
+      .optional()
+      .describe(
+        "Optional. The gtm_roles_detected value from the previous run for this domain. Unlocks change_detected, new_gtm_roles, and removed_gtm_roles.",
       ),
   },
   },

@@ -1,9 +1,9 @@
 {
   "_provenance": {
     "actorId": "D7O1SA2EqwHGsGr1P",
-    "buildId": "SagKWDKp2FCgfhibV",
-    "buildNumber": "0.1.32",
-    "readAt": "2026-10-05T15:41:20.400Z"
+    "buildId": "sBlDKKOmBL4MgGaaY",
+    "buildNumber": "0.1.58",
+    "readAt": "2026-12-11T11:25:20.398Z"
   },
   "title": "GTM Hiring Signal Scraper",
   "description": "Input configuration for GTM Hiring Signal Scraper. Free Apify-plan users get 60 results per calendar month (resets monthly); upgrade for unlimited: https://apify.com/pricing?fpr=mamba",
@@ -69,11 +69,11 @@
       "description": "ISO date of the previous run for this domain, used in velocity mode to report days between runs.",
       "editor": "textfield"
     },
-    "source_tag": {
-      "title": "Source Tag",
+    "previous_gtm_roles_detected": {
+      "title": "Previous GTM Roles Detected",
       "type": "string",
-      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
-      "editor": "hidden"
+      "description": "Optional. The gtm_roles_detected value from the previous run for this domain. Unlocks change_detected, new_gtm_roles, and removed_gtm_roles.",
+      "editor": "textfield"
     },
     "max_charge_usd": {
       "title": "Maximum charge for this run (USD)",
@@ -81,6 +81,12 @@
       "description": "Optional. The run stops before the next result that would take this run's charges over this amount, and keeps every result already charged. Leave empty to rely only on the maximum cost per run you set in Apify.",
       "minimum": 0,
       "editor": "number"
+    },
+    "source_tag": {
+      "title": "Source Tag",
+      "type": "string",
+      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
+      "editor": "hidden"
     }
   },
   "required": [
