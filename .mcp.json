@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@mambalabsdev/mcp-gtm-hiring-signal-scraper@1.4.1"
+        "@mambalabsdev/mcp-gtm-hiring-signal-scraper@1.4.3"
       ],
       "env": {
         "APIFY_TOKEN": "your-apify-token"
